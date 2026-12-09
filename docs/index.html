@@ -101,6 +101,21 @@
          border: 1px solid rgba(255,198,107,0.45); border-radius: 2.5mm; padding: 2.2mm 5mm; font-size: 11.8pt; font-weight: 600; }
   .key b { color: var(--warm); margin-right: 3mm; font-size: 9pt; letter-spacing: 0.16em; }
   .photo { border-radius: 3mm; object-fit: cover; border: 1.2mm solid #fff; box-shadow: 0 4mm 10mm rgba(0,0,0,0.45); }
+
+  .zone { border: 1px dashed #3a5aa8; border-radius: 2.5mm; padding: 2.6mm 3mm; position: relative; }
+  .zone > .zt { font-size: 8pt; font-weight: 700; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 1.8mm; }
+  .zone.pub { border-color: #4f8cff; background: rgba(79,140,255,0.06); }
+  .zone.pri { border-color: #ff9f5a; background: rgba(255,159,90,0.05); }
+  .zone.pri > .zt { color: #ffb37a; }
+  .zone.dev { border-color: #7fe0b0; background: rgba(127,224,176,0.05); }
+  .zone.dev > .zt { color: #7fe0b0; }
+  .nodes { display: flex; flex-wrap: wrap; gap: 1.8mm; }
+  .node { background: var(--panel2); border: 1px solid #2f4f9e; border-radius: 1.6mm; padding: 1.4mm 2.4mm; font-size: 9pt; line-height: 1.3; text-align: center; }
+  .node i { display: block; font-style: normal; color: var(--muted); font-size: 7.6pt; }
+  .node.sec { border-color: #ff8f8f; }
+  .mini { width: 100%; border-collapse: collapse; font-size: 9.4pt; }
+  .mini td { padding: 1.1mm 0; border-bottom: 1px dashed var(--line); vertical-align: top; }
+  .mini td:first-child { color: var(--muted); width: 24mm; }
   /* cover */
   .cover { justify-content: space-between; background:
            radial-gradient(120mm 90mm at 85% 15%, rgba(91,155,255,0.22), transparent 70%),
@@ -140,7 +155,8 @@
       <li><span>06</span>버스정보시스템(BIS)</li>
       <li><span>07</span>통합 홈페이지 · 입찰정보</li>
       <li><span>08</span>서버 운영 · CI/CD</li>
-            <li><span>09</span>전체 이력 · 연락처</li>
+            <li><span>09</span>클라우드 인프라 · 성능</li>
+      <li><span>10</span>전체 이력 · 연락처</li>
     </ul>
     <table class="kv" style="width:auto; margin-left:auto">
       <tr><th>Email</th><td>sub940522@naver.com</td></tr>
@@ -198,7 +214,7 @@
       </table>
     </div>
   </div>
-  <div class="ft"><span>LEE WONSUB · 2026</span><span>02 / 09</span></div>
+  <div class="ft"><span>LEE WONSUB · 2026</span><span>02 / 10</span></div>
 </section>
 
 <!-- 03 SHOWBOX -->
@@ -240,7 +256,7 @@
     <div class="st" style="border-color:#2f4f9e;background:var(--panel2)"><b>지분율 배분</b><span>투자사 · 제작사</span></div>
   </div>
   <p class="muted" style="margin-top:2.5mm; font-size:9pt">부가판권(IPTV·OTT), 지방 배급, 배급대행, 부분투자 계약은 계약 조건별로 따로 정산한 뒤 합산합니다.</p>
-  <div class="ft"><span>LEE WONSUB · 2026</span><span>03 / 09</span></div>
+  <div class="ft"><span>LEE WONSUB · 2026</span><span>03 / 10</span></div>
 </section>
 
 <!-- 04 SHOWBOX PROBLEMS -->
@@ -276,7 +292,7 @@
       </dl>
     </div>
   </div>
-  <div class="ft"><span>LEE WONSUB · 2026</span><span>04 / 09</span></div>
+  <div class="ft"><span>LEE WONSUB · 2026</span><span>04 / 10</span></div>
 </section>
 
 <!-- 05 AI -->
@@ -320,7 +336,7 @@
       </ul>
     </div>
   </div>
-  <div class="ft"><span>LEE WONSUB · 2026</span><span>05 / 09</span></div>
+  <div class="ft"><span>LEE WONSUB · 2026</span><span>05 / 10</span></div>
 </section>
 
 <!-- 06 BIS -->
@@ -362,7 +378,7 @@
       <p style="margin-top:3mm">모르는 기술도 끝까지 파고들어 결과를 내는 방식을 이때 익혔습니다.</p>
     </div>
   </div>
-  <div class="ft"><span>LEE WONSUB · 2026</span><span>06 / 09</span></div>
+  <div class="ft"><span>LEE WONSUB · 2026</span><span>06 / 10</span></div>
 </section>
 
 <!-- 07 INCHEON + G2B -->
@@ -414,7 +430,7 @@
       </div>
     </div>
   </div>
-  <div class="ft"><span>LEE WONSUB · 2026</span><span>07 / 09</span></div>
+  <div class="ft"><span>LEE WONSUB · 2026</span><span>07 / 10</span></div>
 </section>
 
 <!-- 08 SERVER -->
@@ -434,15 +450,18 @@
   <div class="grid" style="grid-template-columns: 1.2fr 1fr; margin-top:6mm">
     <div class="card">
       <div class="label">BEFORE → AFTER</div>
-      <div class="grid g2" style="gap:4mm">
-        <div><h3 class="muted">수동 배포</h3>
-          <ul class="dot muted"><li>서버에 직접 접속해 Tomcat 중지</li><li>FTP로 파일 교체</li><li>수동으로 다시 기동</li></ul></div>
-        <div><h3 class="accent">자동 배포</h3>
-          <ul class="dot"><li>GitLab에 커밋하면 Webhook 발생</li><li>Jenkins가 빌드·배포</li><li>배포 시간이 크게 줄고 사람 실수 감소</li></ul></div>
+      <table class="mini">
+        <tr><td>Before</td><td>서버 직접 접속 → Tomcat 중지 → FTP로 파일 교체 → 수동 재기동</td></tr>
+        <tr><td>After</td><td>커밋만 하면 자동 빌드·배포, 배포 시간 단축과 수작업 실수 제거</td></tr>
+      </table>
+      <div class="label" style="margin-top:4mm">CI/CD PIPELINE</div>
+      <div class="flow">
+        <div class="st"><b>Commit</b><span>GitLab push</span></div><div class="ar">→</div>
+        <div class="st"><b>Webhook</b><span>빌드 트리거</span></div><div class="ar">→</div>
+        <div class="st"><b>Jenkins</b><span>빌드 · 배포</span></div><div class="ar">→</div>
+        <div class="st" style="border-color:#2f4f9e;background:var(--panel2)"><b>Tomcat</b><span>WAS 자동 반영</span></div>
       </div>
-      <div class="label" style="margin-top:5mm">담당 업무</div>
-      <div class="chips"><span class="chip">포트 관리</span><span class="chip">외부 접근 허용</span><span class="chip">배포</span>
-        <span class="chip">모니터링</span><span class="chip">계정·권한</span><span class="chip">인증서</span><span class="chip">타사 개발자 조율</span></div>
+      <p class="muted" style="margin-top:2.5mm; font-size:9.6pt">운영 범위 · 포트·방화벽 정책, 외부 접근 허용, 계정·권한, SSL 인증서 갱신, 모니터링, 타사 개발자와 배포 일정·포트 조율</p>
     </div>
     <div class="card hi">
       <h3>자동 배포가 만든 새 장애</h3>
@@ -455,7 +474,68 @@
       <p class="muted">관리가 쉽고 환경 차이 문제가 적어 적극 활용합니다. AI 프로젝트 납품물도 Docker로 패키징했습니다.</p>
     </div>
   </div>
-  <div class="ft"><span>LEE WONSUB · 2026</span><span>08 / 09</span></div>
+  <div class="ft"><span>LEE WONSUB · 2026</span><span>08 / 10</span></div>
+</section>
+
+<!-- 09 CLOUD INFRA -->
+<section class="page">
+  <div class="hd"><span><b>이원섭</b> / 개발 포트폴리오</span><span>CLOUD INFRA · PERFORMANCE</span></div>
+  <h2><small>2024.09 – 2025.10 · 인천문화재단 통합포털</small>공공 클라우드(CSAP) 기반 이중화 아키텍처</h2>
+  <p class="lead">구축에 참여한 통합포털은 NHN 공공 클라우드 위에 보안 구간을 나눠 Web·WAS·DB를 이중화한 구조로 운영됩니다.</p>
+  <div class="key"><b>KEY POINT</b>DMZ / Private 망 분리 · Web·WAS·DB 이중화 · SSO 통합인증 · 동시 500명 부하 테스트 통과</div>
+
+  <div class="grid" style="grid-template-columns: 1.55fr 1fr; margin-top:4mm; gap:5mm">
+    <div class="card" style="padding:4mm 4.5mm">
+      <div class="label">SYSTEM ARCHITECTURE · NHN Cloud IaaS (CSAP Zone)</div>
+      <div class="nodes" style="margin-bottom:2mm">
+        <div class="node sec">Anti-DDoS<i>IDS / IPS</i></div><div class="ar" style="align-self:center;color:var(--accent)">→</div>
+        <div class="node sec">Firewall</div><div class="ar" style="align-self:center;color:var(--accent)">→</div>
+        <div class="node sec">SSL VPN<i>관리자 접속</i></div>
+      </div>
+      <div class="zone pub"><div class="zt">PUBLIC NETWORK · DMZ</div>
+        <div class="nodes">
+          <div class="node sec">WAF<i>웹 방화벽</i></div><div class="node">Load Balancer</div>
+          <div class="node">WEB #1 · #2<i>WebPortal</i></div><div class="node">연계 서버<i>SSO · API</i></div><div class="node">NAS</div>
+        </div>
+      </div>
+      <div class="zone pri" style="margin-top:2mm"><div class="zt">PRIVATE NETWORK · SECURITY GROUP</div>
+        <div class="nodes">
+          <div class="node">WAS #1 · #2<i>WebPortal</i></div><div class="node">Web/WAS<i>BizPortal(내부)</i></div>
+          <div class="node">검색 서버<i>통합검색</i></div><div class="node">SSO 서버<i>통합인증</i></div>
+          <div class="node">DBMS #1 · #2<i>RDS MariaDB 이중화</i></div><div class="node sec">DB 접근제어<i>암호화</i></div>
+        </div>
+      </div>
+      <div class="zone dev" style="margin-top:2mm"><div class="zt">DEV ENVIRONMENT</div>
+        <div class="nodes">
+          <div class="node">개발 서버 1<i>Web·WAS·검색</i></div><div class="node">개발 서버 2<i>DBMS</i></div>
+          <div class="node">형상·배포 서버<i>SVN · Jenkins</i></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:4mm">
+      <div class="card" style="padding:4mm 4.5mm">
+        <div class="label">PERFORMANCE TEST · JMeter</div>
+        <div class="grid g2" style="gap:2.5mm">
+          <div class="stat"><b style="font-size:18pt">500명</b><span>최대 동시 사용자</span></div>
+          <div class="stat"><b style="font-size:18pt">478ms</b><span>평균 응답 시간</span></div>
+          <div class="stat"><b style="font-size:18pt">2,946건</b><span>분당 처리량</span></div>
+          <div class="stat"><b style="font-size:18pt">1.3초</b><span>최대 응답 시간</span></div>
+        </div>
+        <p class="muted" style="font-size:8.6pt; margin-top:1.5mm">운영 서버 메인 화면 · 초당 5명씩 증가, 1인 10회 조회</p>
+      </div>
+      <div class="card" style="padding:4mm 4.5mm; flex:1">
+        <div class="label">STACK · INTEGRATION</div>
+        <table class="mini">
+          <tr><td>Runtime</td><td>JDK 1.8 · 전자정부 프레임워크 4.2 · Tomcat 8.5</td></tr>
+          <tr><td>Infra</td><td>Ubuntu 20.04 · NHN Cloud · RDS MariaDB</td></tr>
+          <tr><td>인증</td><td>SSO(SAML·API) · 그룹웨어·ERP SaaS 연동 · 2단계 메일 인증</td></tr>
+          <tr><td>연계</td><td>Open API · 배치 수집(크롤링·REST) · 알림톡 · 지도</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="ft"><span>LEE WONSUB · 2026</span><span>09 / 10</span></div>
 </section>
 
 <!-- 10 HISTORY + CONTACT -->
@@ -498,7 +578,7 @@
       </div>
     </div>
   </div>
-  <div class="ft"><span>LEE WONSUB · 2026</span><span>09 / 09</span></div>
+  <div class="ft"><span>LEE WONSUB · 2026</span><span>10 / 10</span></div>
 </section>
 
 <script>
